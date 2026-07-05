@@ -108,7 +108,7 @@ def main() -> None:
     ap.add_argument('--out_dir', type=Path, default=DEFAULT_OUT)
     ap.add_argument('--device', type=str, default='cuda' if torch.cuda.is_available() else 'cpu')
     ap.add_argument('--skip_viz', action='store_true')
-    ap.add_argument('--source', action='append', default=None, help='Override source(s) as label:zarr_path (repeatable). Default: built-in v0 demo+val zarrs. E.g. --source val_20p3:/path/to/carotid_data/v1/split_20p3/carotid_val.zarr')
+    ap.add_argument('--source', action='append', default=None, help='Override source(s) as label:zarr_path (repeatable). Default: built-in v0 demo+val zarrs. E.g. --source val_eval:/path/to/carotid_data/carotid_val.zarr')
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     sources = SOURCE_ZARRS

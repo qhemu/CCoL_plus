@@ -9,10 +9,10 @@ import dill
 import hydra
 import numpy as np
 import torch
-PROJECT_DIR = Path('/path/to/CCoL_plus/carotid_3da')
+PROJECT_DIR = Path('/path/to/CCoL_plus/ccolplus')
 RUNS_DIR = Path('/path/to/CCoL_plus/scripts/training_runs')
 VAL_ZARR = '/path/to/carotid_data/carotid_val.zarr'
-OUT_DIR = Path('/path/to/CCoL_plus/scripts/viz/figs_23demo_data')
+OUT_DIR = Path('/path/to/CCoL_plus/scripts/viz/figs_eval_data')
 sys.path.insert(0, str(PROJECT_DIR))
 os.chdir(str(PROJECT_DIR))
 EPS_XYZ_M = 0.005
@@ -28,7 +28,7 @@ PROBE_LATERAL_AXIS = 0
 PROBE_ELEVATIONAL_AXIS = 1
 PROBE_DEPTH_AXIS = 2
 
-def find_runs(suffix: str='_20260520'):
+def find_runs(suffix: str=''):
     runs = []
     for d in sorted(RUNS_DIR.iterdir()):
         if not d.is_dir() or d.name.startswith('smoke_'):
@@ -49,7 +49,7 @@ def find_runs(suffix: str='_20260520'):
     return runs
 
 def load_policy(run_dir: Path, device: str):
-    from train import TrainDP3Workspace
+    from train import CCoLPlusWorkspace
     ckpts = list((run_dir / 'checkpoints').glob('epoch=*.ckpt'))
     ckpt_path = max(ckpts, key=lambda p: p.stat().st_mtime) if ckpts else run_dir / 'checkpoints' / 'latest.ckpt'
     payload = torch.load(ckpt_path, map_location='cpu', pickle_module=dill, weights_only=False)
@@ -58,7 +58,7 @@ def load_policy(run_dir: Path, device: str):
     cfg.dataloader.num_workers = 0
     cfg.task.dataset.zarr_path = VAL_ZARR
     cfg.task.dataset.val_ratio = 0.0
-    workspace = TrainDP3Workspace(cfg, output_dir=str(run_dir))
+    workspace = CCoLPlusWorkspace(cfg, output_dir=str(run_dir))
     workspace.load_payload(payload, exclude_keys=None, include_keys=None)
     dataset = hydra.utils.instantiate(cfg.task.dataset)
     normalizer = dataset.get_normalizer()
@@ -105,7 +105,7 @@ def compute_jerk(xyz: torch.Tensor, dt: float) -> torch.Tensor:
     j = xyz[:, 3:] - 3 * xyz[:, 2:-1] + 3 * xyz[:, 1:-2] - xyz[:, :-3]
     return j.norm(dim=-1).sum(dim=-1) / dt ** 3
 
-def compute_smoothness_sim_style(xyz: torch.Tensor):
+def compute_smoothness_metrics(xyz: torch.Tensor):
     if xyz.shape[1] < 3:
         zeros = torch.zeros(xyz.shape[0], device=xyz.device)
         return (zeros, zeros)
@@ -164,7 +164,7 @@ def compute_mean_speed(xyz: torch.Tensor, dt: float) -> torch.Tensor:
     return v.norm(dim=-1).mean(dim=-1)
 
 def evaluate(cfg, dataset, policy, device):
-    from diffusion_policy_3d.common.pytorch_util import dict_apply
+    from ccolplus.common.pytorch_util import dict_apply
     loader = torch.utils.data.DataLoader(dataset, batch_size=min(cfg.dataloader.batch_size, len(dataset)), shuffle=False, num_workers=0)
     n_obs = cfg.n_obs_steps
     tsr_steps_inside = 0
@@ -227,7 +227,7 @@ def evaluate(cfg, dataset, policy, device):
             sd_steps_contact += int((dist < EPS_SKIN_M).sum())
             jerk_pred_per_win = compute_jerk(xyz_p, DT_S)
             jerk_sum += float(jerk_pred_per_win.sum())
-            vel_f, acc_f = compute_smoothness_sim_style(xyz_p)
+            vel_f, acc_f = compute_smoothness_metrics(xyz_p)
             vel_fluct_sum_m += float(vel_f.sum())
             acc_fluct_sum_m += float(acc_f.sum())
             sparc_per_win = compute_sparc(xyz_p, DT_S)
@@ -255,7 +255,7 @@ def main():
     global VAL_ZARR
     p = argparse.ArgumentParser()
     p.add_argument('--device', default='cuda:0')
-    p.add_argument('--run_suffix', default='_20260520', help='Only evaluate run dirs ending in this suffix.')
+    p.add_argument('--run_suffix', default='', help='Only evaluate run dirs ending in this suffix.')
     p.add_argument('--val_zarr', default=VAL_ZARR, help='Override held-out val zarr (default: %(default)s).')
     args = p.parse_args()
     VAL_ZARR = args.val_zarr

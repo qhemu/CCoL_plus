@@ -5,13 +5,13 @@ import numpy as np
 import torch
 import dill
 import hydra
-PROJECT_DIR = Path('/path/to/CCoL_plus/carotid_3da')
+PROJECT_DIR = Path('/path/to/CCoL_plus/ccolplus')
 RUNS_DIR = Path('/path/to/CCoL_plus/scripts/training_runs')
-VAL_ZARR = '/path/to/carotid_data/v1/split_20p3/carotid_val.zarr'
-CCA_VAL_ZARR = '/path/to/CCoL_plus/scripts/cca_label/inference_output/cca_masks_val_20p3.zarr'
-OUT = Path('/path/to/CCoL_plus/scripts/viz/figs_20p3_data/20p3_imagemetrics_arrays.npz')
-SUFFIX = '_20p3_20260530'
-WANT = ['M3_dp3_baseline', 'M3_dp3_us', 'M3_flowpolicy', 'M3_A_vim_p1', 'M3_B_resnet18_p1', 'M3_abl_discPen', 'M3_abl_noCSA', 'M3_abl_noODE']
+VAL_ZARR = '/path/to/carotid_data/carotid_val.zarr'
+CCA_VAL_ZARR = '/path/to/CCoL_plus/scripts/cca_label/inference_output/cca_masks_val.zarr'
+OUT = Path('/path/to/CCoL_plus/scripts/viz/figs_eval/imagemetrics_arrays.npz')
+SUFFIX = ''
+WANT = ['ccolplus_baseline', 'ccolplus_us', 'M3_flowpolicy', 'M3_A_vim_p1', 'M3_B_resnet18_p1', 'M3_abl_discPen', 'M3_abl_noCSA', 'M3_abl_noODE']
 sys.path.insert(0, str(PROJECT_DIR))
 os.chdir(str(PROJECT_DIR))
 import zarr
@@ -29,7 +29,7 @@ def find_runs():
     return runs
 
 def load_policy(run_dir, device):
-    from train import TrainDP3Workspace
+    from train import CCoLPlusWorkspace
     ckpt = max((run_dir / 'checkpoints').glob('epoch=*.ckpt'), key=lambda p: p.stat().st_mtime)
     payload = torch.load(ckpt, map_location='cpu', pickle_module=dill, weights_only=False)
     cfg = payload['cfg']
@@ -37,7 +37,7 @@ def load_policy(run_dir, device):
     cfg.dataloader.num_workers = 0
     cfg.task.dataset.zarr_path = VAL_ZARR
     cfg.task.dataset.val_ratio = 0.0
-    ws = TrainDP3Workspace(cfg, output_dir=str(run_dir))
+    ws = CCoLPlusWorkspace(cfg, output_dir=str(run_dir))
     ws.load_payload(payload, exclude_keys=None, include_keys=None)
     ds = hydra.utils.instantiate(cfg.task.dataset)
     pol = ws.ema_model if cfg.training.use_ema else ws.model
@@ -78,7 +78,7 @@ def main():
     print(f'computing US entropy for {N} frames ...')
     ent = us_entropy_per_frame(val['data/us_img'][:N])
     val_xyz_t = torch.from_numpy(val_xyz).to(device)
-    from diffusion_policy_3d.common.pytorch_util import dict_apply
+    from ccolplus.common.pytorch_util import dict_apply
     saved = {}
     for tag, run_dir in find_runs():
         print(f'[{tag}] loading + inferring ...')

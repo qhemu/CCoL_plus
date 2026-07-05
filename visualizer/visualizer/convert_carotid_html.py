@@ -3,7 +3,7 @@ from PIL import Image
 sys.path.insert(0, 'visualizer')
 from visualizer import Visualizer
 frame_id = 742
-demo = '/path/to/CCoL_plus/carotid_3da/data/carotid/20260403_180619'
+demo = '/path/to/CCoL-plus/data/carotid/example_demo'
 depth = np.loadtxt(f'{demo}/depth/{frame_id}.txt')
 rgb = np.array(Image.open(f'{demo}/rgb/{frame_id}.png'))
 FX, FY, CX, CY = (608.646179, 609.158203, 325.76593, 240.067123)

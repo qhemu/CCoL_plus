@@ -1,0 +1,50 @@
+name: carotid
+
+task_name: carotid
+
+shape_meta: &shape_meta
+  obs:
+    point_cloud:
+      shape: [1024, 6]
+      type: point_cloud
+    agent_pos:
+      shape: [7]
+      type: low_dim
+    us_img:
+      shape: [3, 224, 224]
+      type: rgb
+    wrench:
+      shape: [6]
+      type: low_dim
+  action:
+    shape: [7]
+
+env_runner: null
+
+val_zarr_path: /path/to/carotid_data/carotid_val.zarr
+
+dataset:
+  _target_: ccolplus.dataset.carotid_dataset.CarotidDataset
+  zarr_path: /path/to/carotid_data/carotid_demo.zarr
+  horizon: ${horizon}
+  pad_before: ${eval:'${n_obs_steps}-1'}
+  pad_after: ${eval:'${n_action_steps}-1'}
+  seed: 42
+  val_ratio: 0.02
+  max_train_episodes: null
+  use_us_img: ${policy.use_us_img}
+  use_wrench: ${policy.use_wrench}
+  us_augment_crop_ratio: 0.8
+
+
+
+
+  aug_pc_subsample_prob: 0.0
+  aug_pc_subsample_n_min: 256
+  aug_pc_subsample_n_max: 768
+  aug_us_dropout_prob: 0.0
+  aug_us_dropout_rate: 0.5
+  aug_us_gauss_prob: 0.0
+  aug_us_gauss_sigma: 0.05
+  aug_proprio_jitter_prob: 0.0
+  aug_proprio_jitter_std_m: 0.002

@@ -21,8 +21,8 @@ when fine-tuning lands.
 ## Step 1: stratified sampling (already done; ~5 s)
 
 ```bash
-cd /path/to/CCoL_plus
-conda activate dp3_tmm
+cd /path/to/CCoL-plus
+conda activate ccolplus
 python scripts/cca_label/sample_reference_frames.py
 ```
 
@@ -36,14 +36,14 @@ Output:
 - `scripts/cca_label/frames/<source>_ep<ep>_idx<gi>.png` — 224×224 RGB US frames
 - `scripts/cca_label/manifest.csv` — frame metadata
 
-## Step 2: hand label with SAM2 (~1.5 h human, on RTX 5090)
+## Step 2: hand label with SAM2
 
 The SAM2 checkpoint (`sam2.1-hiera-tiny`, ~150 MB) is already snapshotted
 to `scripts/cca_label/checkpoints/sam2.1-hiera-tiny/`. The labeler loads
 from that local path — **no network call**, ~0.3 s to instantiate.
 
 ```bash
-conda activate dp3_tmm
+conda activate ccolplus
 python scripts/cca_label/sam2_label.py
 ```
 

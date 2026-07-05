@@ -10,18 +10,18 @@ import dill
 import hydra
 import numpy as np
 import torch
-PROJECT_DIR = Path('/path/to/CCoL_plus/carotid_3da')
+PROJECT_DIR = Path('/path/to/CCoL_plus/ccolplus')
 RUNS_DIR = Path('/path/to/CCoL_plus/scripts/training_runs')
-VAL_ZARR = '/path/to/carotid_data/v1/split_20p3/carotid_val.zarr'
-OUT_DIR = Path('/path/to/CCoL_plus/scripts/viz/figs_20p3_main')
-ARCHS = ['M3_dp3_baseline_20p3_20260530', 'M3_dp3_us_20p3_20260530', 'M3_A_vim_p1_20p3_20260530', 'M3_B_resnet18_p1_20p3_20260530', 'M3_abl_discPen_20p3_20260530']
+VAL_ZARR = '/path/to/carotid_data/carotid_val.zarr'
+OUT_DIR = Path('/path/to/CCoL_plus/scripts/viz/figs_eval')
+ARCHS = ['ccolplus_baseline', 'ccolplus_us', 'M3_A_vim_p1', 'M3_B_resnet18_p1', 'M3_abl_discPen']
 PC_LEVELS = [1024, 512, 256, 128]
 US_DROPOUT = [0.0, 0.25, 0.5, 0.75, 1.0]
 US_GAUSS = [0.0, 0.05, 0.1, 0.2]
 RNG_SEED = 12345
 sys.path.insert(0, str(PROJECT_DIR))
 os.chdir(str(PROJECT_DIR))
-from diffusion_policy_3d.common.sampler import SequenceSampler
+from ccolplus.common.sampler import SequenceSampler
 from eval_task_aligned_metrics import load_policy, quat_geodesic_deg, probe_axis_from_quat_wxyz, PROBE_LATERAL_AXIS, PROBE_ELEVATIONAL_AXIS, PROBE_DEPTH_AXIS, EPS_XYZ_M, EPS_ROT_DEG, EPS_LAT_M, EPS_ELEV_M, EPS_DEPTH_M, EPS_SKIN_M, DT_S
 
 def apply_corruption(obs_dict, ctype, severity, gen):
@@ -74,7 +74,7 @@ def compute_metrics_batch(pred_action, gt_action):
     return {'n_in_tube': int(inside.sum()), 'n_in_aniso': int(inside_a.sum()), 'n_total': int(inside.numel()), 'err_lat_sum_m': float(err_lat.sum()), 'err_count': int(err_lat.numel()), 'rot_err_sum_deg': float(rot_err.sum()), 'rot_err_count': int(rot_err.numel())}
 
 def evaluate_with_corruption(cfg, dataset, policy, device, ctype, severity, seed):
-    from diffusion_policy_3d.common.pytorch_util import dict_apply
+    from ccolplus.common.pytorch_util import dict_apply
     n_obs = cfg.n_obs_steps
     loader = torch.utils.data.DataLoader(dataset, batch_size=min(cfg.dataloader.batch_size, len(dataset)), shuffle=False, num_workers=0)
     gen = torch.Generator(device=device).manual_seed(seed)
@@ -139,7 +139,7 @@ def run_us_sweep(args):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows = []
     for arch in ARCHS:
-        is_baseline = 'dp3_baseline' in arch
+        is_baseline = 'ccolplus_baseline' in arch
         run_dir = RUNS_DIR / arch
         print(f'\n=== [us] {arch} ===')
         cfg, dataset, policy, ckpt = load_policy(run_dir, args.device)

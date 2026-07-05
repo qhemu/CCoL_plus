@@ -1,6 +1,6 @@
 # CCoL+
 
-CCoL+ is a multimodal diffusion-policy codebase for autonomous carotid ultrasound scanning. It extends a DP3-style 3D diffusion policy with language, ultrasound image, force/wrench, point-cloud, and robot-state inputs, plus cross-modal fusion, temporal smoothing, and a discontinuity penalty used by the final CCoL+ model.
+CCoL+ is a multimodal policy codebase for autonomous carotid ultrasound scanning. It combines language, ultrasound image, force/wrench, point-cloud, and robot-state inputs with cross-modal fusion, temporal smoothing, and a discontinuity penalty.
 
 This repository contains source code, configuration files, data-conversion utilities, training launchers, and evaluation/visualization scripts. Datasets, checkpoints, experiment logs, generated figures, and local calibration outputs are intentionally not included.
 
@@ -27,19 +27,18 @@ This repository contains source code, configuration files, data-conversion utili
 ## 🗂 Repository Layout
 
 ```text
-CCoL_plus/
-├── carotid_3da/
-│   ├── train.py
-│   └── diffusion_policy_3d/
-│       ├── config/
-│       │   ├── dp3.yaml
-│       │   └── task/carotid.yaml
-│       ├── dataset/carotid_dataset.py
-│       ├── model/
-│       │   ├── common/
-│       │   ├── vision/
-│       │   └── Vim/
-│       └── policy/dp3.py
+CCoL-plus/
+├── train.py
+├── ccolplus/
+│   ├── config/
+│   │   ├── ccolplus.yaml
+│   │   └── task/carotid.yaml
+│   ├── dataset/carotid_dataset.py
+│   ├── model/
+│   │   ├── common/
+│   │   ├── diffusion/
+│   │   └── vision/
+│   └── policy/ccolplus_policy.py
 ├── scripts/
 │   ├── convert_carotid_data.py
 │   ├── eval_task_aligned_metrics.py
@@ -47,10 +46,9 @@ CCoL_plus/
 │   ├── eval_per_phase.py
 │   ├── eval_corruption.py
 │   ├── eval_imagemetrics.py
-│   └── viz/
 ├── fig/
-├── third_party/
 ├── visualizer/
+├── setup.py
 ├── INSTALL.md
 ├── LICENSE
 └── README.md
@@ -61,12 +59,10 @@ CCoL_plus/
 Create a Python environment following `INSTALL.md`, then install the local package:
 
 ```bash
-cd carotid_3da
 pip install -e .
-cd ..
 ```
 
-The project was developed with PyTorch, Hydra/OmegaConf, zarr, Open3D, diffusers, transformers, and the DP3 third-party dependencies included under `third_party/`.
+The project was developed with PyTorch, Hydra/OmegaConf, zarr, Open3D, diffusers, and transformers.
 
 ## 📦 Data Preparation
 
@@ -94,17 +90,11 @@ meta/episode_ends (N,)
 
 ## 🚀 Training
 
-Run training from the package directory:
-
-```bash
-cd carotid_3da
-```
-
-DP3 baseline:
+CCoL+ baseline:
 
 ```bash
 python train.py \
-  --config-name=dp3 \
+  --config-name=ccolplus \
   task=carotid \
   task.dataset.zarr_path=/path/to/carotid_demo.zarr \
   policy.use_language=false \
@@ -114,11 +104,11 @@ python train.py \
   policy.use_ode=false
 ```
 
-DP3 with ultrasound:
+CCoL+ with ultrasound:
 
 ```bash
 python train.py \
-  --config-name=dp3 \
+  --config-name=ccolplus \
   task=carotid \
   task.dataset.zarr_path=/path/to/carotid_demo.zarr \
   policy.use_us_img=true \
@@ -129,7 +119,7 @@ CCoL+ without the discontinuity penalty:
 
 ```bash
 python train.py \
-  --config-name=dp3 \
+  --config-name=ccolplus \
   task=carotid \
   task.dataset.zarr_path=/path/to/carotid_demo.zarr \
   policy.use_language=true \
@@ -144,7 +134,7 @@ Final CCoL+:
 
 ```bash
 python train.py \
-  --config-name=dp3 \
+  --config-name=ccolplus \
   task=carotid \
   task.dataset.zarr_path=/path/to/carotid_demo.zarr \
   policy.use_language=true \
@@ -156,7 +146,7 @@ python train.py \
   policy.discontinuity_loss_weight=0.01
 ```
 
-Force-diagnostic variants can be launched by enabling wrench input and adjusting the force/ODE/CFG switches in `carotid_3da/diffusion_policy_3d/config/dp3.yaml`.
+Force-diagnostic variants can be launched by enabling wrench input and adjusting the force/ODE/CFG switches in `ccolplus/config/ccolplus.yaml`.
 
 ## 📊 Evaluation
 
@@ -191,8 +181,7 @@ Place local datasets and checkpoints outside the repository, then reference them
 | Robot | Franka Emika Panda (7-DoF) |
 | Camera | Intel RealSense L515 (RGB-D) |
 | End effector | Ultrasound probe |
-| Training GPU | NVIDIA GeForce RTX 5090 |
 
 ## 🙏 Acknowledgements
 
-This project builds on [3D Diffusion Policy (DP3)](https://github.com/YanjieZe/3D-Diffusion-Policy) and [Vision Mamba (Vim)](https://github.com/hustvl/Vim). See `LICENSE`, `INSTALL.md`, and the license files under `third_party/` for dependency-specific terms.
+This project builds on ideas and components from [3D Diffusion Policy](https://github.com/YanjieZe/3D-Diffusion-Policy) and [Vision Mamba (Vim)](https://github.com/hustvl/Vim). See `LICENSE` and `INSTALL.md` for dependency and usage notes.

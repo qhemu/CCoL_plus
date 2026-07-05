@@ -226,8 +226,8 @@ def main():
     import open3d as o3d
     import imageio
     import tqdm
-    _PROJECT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'carotid_3da')
-    DEMO_DIR = os.path.join(_PROJECT_ROOT, 'data', 'carotid', '20260403_180619')
+    _PROJECT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+    DEMO_DIR = os.path.join(_PROJECT_ROOT, 'data', 'carotid', 'example_demo')
     OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'vis_output')
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(DEMO_DIR, 'data.json')) as f:

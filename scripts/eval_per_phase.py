@@ -10,17 +10,17 @@ import dill
 import hydra
 import numpy as np
 import torch
-PROJECT_DIR = Path('/path/to/CCoL_plus/carotid_3da')
+PROJECT_DIR = Path('/path/to/CCoL_plus/ccolplus')
 RUNS_DIR = Path('/path/to/CCoL_plus/scripts/training_runs')
-VAL_ZARR = '/path/to/carotid_data/v1/split_20p3/carotid_val.zarr'
-OUT_DIR = Path('/path/to/CCoL_plus/scripts/viz/figs_20p3_main')
-ARCHS = ['M3_dp3_baseline_20p3_20260530', 'M3_dp3_us_20p3_20260530', 'M3_A_vim_p1_20p3_20260530', 'M3_B_resnet18_p1_20p3_20260530', 'M3_abl_discPen_20p3_20260530']
+VAL_ZARR = '/path/to/carotid_data/carotid_val.zarr'
+OUT_DIR = Path('/path/to/CCoL_plus/scripts/viz/figs_eval')
+ARCHS = ['ccolplus_baseline', 'ccolplus_us', 'M3_A_vim_p1', 'M3_B_resnet18_p1', 'M3_abl_discPen']
 LOC_FRAC, ROT_FRAC = (0.32, 0.68)
 PHASES = ['locate', 'slide', 'rotate']
 sys.path.insert(0, str(PROJECT_DIR))
 os.chdir(str(PROJECT_DIR))
 from eval_task_aligned_metrics import load_policy, quat_geodesic_deg, probe_axis_from_quat_wxyz, PROBE_LATERAL_AXIS, PROBE_ELEVATIONAL_AXIS, PROBE_DEPTH_AXIS, EPS_XYZ_M, EPS_ROT_DEG, EPS_LAT_M, EPS_ELEV_M, EPS_DEPTH_M, EPS_SKIN_M
-from diffusion_policy_3d.common.sampler import SequenceSampler
+from ccolplus.common.sampler import SequenceSampler
 import eval_task_aligned_metrics as _eta
 _eta.VAL_ZARR = VAL_ZARR
 
@@ -43,7 +43,7 @@ def phase_of_in_episode(w_idx, n_win):
     return 'locate' if w_idx < sl else 'slide' if w_idx < rot else 'rotate'
 
 def evaluate_per_phase(cfg, dataset, policy, device):
-    from diffusion_policy_3d.common.pytorch_util import dict_apply
+    from ccolplus.common.pytorch_util import dict_apply
     n_obs = cfg.n_obs_steps
     init = lambda: {'n_in_tube': 0, 'n_in_aniso': 0, 'n_total': 0, 'n_skin': 0, 'err_lat_sum_m': 0.0, 'err_count': 0, 'rot_err_sum_deg': 0.0, 'rot_err_count': 0, 'n_windows': 0}
     episode_aggs = []

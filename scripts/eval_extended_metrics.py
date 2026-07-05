@@ -10,11 +10,11 @@ import hydra
 import numpy as np
 import torch
 import zarr
-PROJECT_DIR = Path('/path/to/CCoL_plus/carotid_3da')
+PROJECT_DIR = Path('/path/to/CCoL_plus/ccolplus')
 RUNS_DIR = Path('/path/to/CCoL_plus/scripts/training_runs')
 VAL_ZARR = '/path/to/carotid_data/carotid_val.zarr'
 CCA_VAL_ZARR = '/path/to/CCoL_plus/scripts/cca_label/inference_output/cca_masks_val.zarr'
-OUT_DIR = Path('/path/to/CCoL_plus/scripts/viz/figs_23demo_data')
+OUT_DIR = Path('/path/to/CCoL_plus/scripts/viz/figs_eval_data')
 sys.path.insert(0, str(PROJECT_DIR))
 os.chdir(str(PROJECT_DIR))
 DT_S = 0.007
@@ -46,7 +46,7 @@ def find_runs(suffix: str):
     return runs
 
 def load_policy(run_dir: Path, device: str):
-    from train import TrainDP3Workspace
+    from train import CCoLPlusWorkspace
     ckpts = list((run_dir / 'checkpoints').glob('epoch=*.ckpt'))
     ckpt_path = max(ckpts, key=lambda p: p.stat().st_mtime)
     payload = torch.load(ckpt_path, map_location='cpu', pickle_module=dill, weights_only=False)
@@ -55,7 +55,7 @@ def load_policy(run_dir: Path, device: str):
     cfg.dataloader.num_workers = 0
     cfg.task.dataset.zarr_path = VAL_ZARR
     cfg.task.dataset.val_ratio = 0.0
-    workspace = TrainDP3Workspace(cfg, output_dir=str(run_dir))
+    workspace = CCoLPlusWorkspace(cfg, output_dir=str(run_dir))
     workspace.load_payload(payload, exclude_keys=None, include_keys=None)
     dataset = hydra.utils.instantiate(cfg.task.dataset)
     normalizer = dataset.get_normalizer()
@@ -77,7 +77,7 @@ def compute_jerk(xyz: torch.Tensor, dt: float) -> torch.Tensor:
     j = xyz[:, 3:] - 3 * xyz[:, 2:-1] + 3 * xyz[:, 1:-2] - xyz[:, :-3]
     return j.norm(dim=-1).sum(dim=-1) / dt ** 3
 
-def compute_smoothness_sim_style(xyz: torch.Tensor):
+def compute_smoothness_metrics(xyz: torch.Tensor):
     if xyz.shape[1] < 3:
         zeros = torch.zeros(xyz.shape[0], device=xyz.device)
         return (zeros, zeros)
@@ -159,7 +159,7 @@ def build_cca_lookup(cca_frame_offset: int):
     return (idf, cvr, val_xyz)
 
 def evaluate_extended(cfg, dataset, policy, device, idf_per_val_frame: np.ndarray, cvr_per_val_frame: np.ndarray, val_xyz: np.ndarray):
-    from diffusion_policy_3d.common.pytorch_util import dict_apply
+    from ccolplus.common.pytorch_util import dict_apply
     n_obs = cfg.n_obs_steps
     loader = torch.utils.data.DataLoader(dataset, batch_size=min(cfg.dataloader.batch_size, len(dataset)), shuffle=False, num_workers=0)
     gt_traj_list = []
@@ -197,7 +197,7 @@ def evaluate_extended(cfg, dataset, policy, device, idf_per_val_frame: np.ndarra
             q_g = gt_action[..., 3:7]
             jerk_pred_per_win = compute_jerk(xyz_p, DT_S)
             per_window_jerk.append(jerk_pred_per_win.cpu())
-            vel_f, acc_f = compute_smoothness_sim_style(xyz_p)
+            vel_f, acc_f = compute_smoothness_metrics(xyz_p)
             per_window_vel_fluct.append(vel_f.cpu())
             per_window_acc_fluct.append(acc_f.cpu())
             sparc_pred_per_win = compute_sparc(xyz_p, DT_S)
@@ -264,7 +264,7 @@ def main():
     global VAL_ZARR, CCA_VAL_ZARR
     parser = argparse.ArgumentParser()
     parser.add_argument('--device', default='cuda:0')
-    parser.add_argument('--run_suffix', default='_20260520', help='Only evaluate run dirs ending in this suffix.')
+    parser.add_argument('--run_suffix', default='', help='Only evaluate run dirs ending in this suffix.')
     parser.add_argument('--cca_frame_offset', type=int, default=0, help='CCA mask frames to skip at the start. Default 0 since the 2026-05-20 SAM2 re-inference was run on the post-drop val zarr (249 frames, 1:1 aligned). Set to 1 only when using the pre-2026-05-20 sidecar that has 250 frames.')
     parser.add_argument('--val_zarr', default=VAL_ZARR, help='Override held-out val zarr (default: %(default)s).')
     parser.add_argument('--cca_val_zarr', default=CCA_VAL_ZARR, help='Override CCA-mask sidecar; MUST match --val_zarr episodes/frames 1:1 (default: %(default)s).')

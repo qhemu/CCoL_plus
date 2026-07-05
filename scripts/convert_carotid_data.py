@@ -190,7 +190,7 @@ def process_single_demo(demo_dir, num_points=1024, img_size=84, us_img_size=(224
     return result
 
 def main():
-    parser = argparse.ArgumentParser(description='Convert carotid ultrasound data to DP3 zarr format')
+    parser = argparse.ArgumentParser(description='Convert carotid ultrasound data to CCoL+ zarr format')
     parser.add_argument('--data_dir', type=str, default='data/carotid', help='Raw demonstration directory containing timestamped demo folders.')
     parser.add_argument('--save_path', type=str, default='data/carotid_demo.zarr', help='Output zarr path.')
     parser.add_argument('--num_points', type=int, default=1024, help='Number of points after farthest-point sampling.')
@@ -240,7 +240,7 @@ def main():
     data_dir = args.data_dir
     if not os.path.isabs(data_dir):
         script_dir = os.path.dirname(os.path.abspath(__file__))
-        project_dir = os.path.join(script_dir, '..', 'carotid_3da')
+        project_dir = os.path.join(script_dir, '..', 'ccolplus')
         data_dir = os.path.join(project_dir, data_dir)
     data_dir = os.path.abspath(data_dir)
     demo_dirs = []
@@ -278,7 +278,7 @@ def main():
     save_path = args.save_path
     if not os.path.isabs(save_path):
         script_dir = os.path.dirname(os.path.abspath(__file__))
-        project_dir = os.path.join(script_dir, '..', 'carotid_3da')
+        project_dir = os.path.join(script_dir, '..', 'ccolplus')
         save_path = os.path.join(project_dir, save_path)
     save_path = os.path.abspath(save_path)
     _write_zarr(train_results, save_path, label='train', calib_provenance=train_calib)
