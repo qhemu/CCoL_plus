@@ -1,0 +1,14 @@
+
+prefix_calib:
+  "20260428_": /path/to/calibration_results/calibration_results0428.yaml
+  "20260509_": /path/to/calibration_results/calibration_results0428.yaml
+  "20260510_": /path/to/calibration_results/calibration_results0428.yaml
+  "20260515_": /path/to/calibration_results/2026_05_14/calibration_results.yaml
+  "20260516_": /path/to/calibration_results/2026_05_14/calibration_results.yaml
+  "20260518_": /path/to/calibration_results/2026_05_14/calibration_results.yaml
+  "20260519_": /path/to/calibration_results/2026_05_14/calibration_results.yaml
+  "20260520_": /path/to/calibration_results/2026_05_14/calibration_results.yaml
+default: /path/to/calibration_results/2026_05_14/calibration_results.yaml
+
+start_from: {}
+truncate_to: {}

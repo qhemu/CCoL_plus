@@ -1,0 +1,77 @@
+from flask import Flask, render_template_string
+import numpy as np
+import plotly.graph_objs as go
+import plotly.io as pio
+import matplotlib.cm as cm
+from termcolor import cprint
+import os
+
+def visualize_pointcloud(pointcloud, color: tuple=None):
+    vis = Visualizer()
+    vis.visualize_pointcloud(pointcloud, color=color)
+
+class Visualizer:
+
+    def __init__(self):
+        self.app = Flask(__name__)
+        self.pointclouds = []
+
+    def _generate_trace(self, pointcloud, color: tuple=None, size=5, opacity=0.7):
+        x_coords = pointcloud[:, 0]
+        y_coords = pointcloud[:, 1]
+        z_coords = pointcloud[:, 2]
+        if pointcloud.shape[1] == 3:
+            if color is None:
+                min_coords = pointcloud.min(axis=0)
+                max_coords = pointcloud.max(axis=0)
+                normalized_coords = (pointcloud - min_coords) / (max_coords - min_coords)
+                try:
+                    colors = ['rgb({},{},{})'.format(int(r * 255), int(g * 255), int(b * 255)) for r, g, b in normalized_coords]
+                except:
+                    colors = ['rgb(0,255,255)' for _ in range(len(x_coords))]
+            else:
+                colors = ['rgb({},{},{})'.format(color[0], color[1], color[2]) for _ in range(len(x_coords))]
+        else:
+            colors = ['rgb({},{},{})'.format(int(r), int(g), int(b)) for r, g, b in pointcloud[:, 3:6]]
+        return go.Scatter3d(x=x_coords, y=y_coords, z=z_coords, mode='markers', marker=dict(size=size, opacity=opacity, color=colors))
+
+    def colorize(self, pointcloud):
+        if pointcloud.shape[1] == 3:
+            min_coords = pointcloud.min(axis=0)
+            max_coords = pointcloud.max(axis=0)
+            normalized_coords = (pointcloud - min_coords) / (max_coords - min_coords)
+            try:
+                colors = ['rgb({},{},{})'.format(int(r * 255), int(g * 255), int(b * 255)) for r, g, b in normalized_coords]
+            except:
+                x_coords = pointcloud[:, 0]
+                colors = ['rgb(0,255,255)' for _ in range(len(x_coords))]
+        else:
+            colors = ['rgb({},{},{})'.format(int(r), int(g), int(b)) for r, g, b in pointcloud[:, 3:6]]
+        return colors
+
+    def visualize_pointcloud(self, pointcloud, color: tuple=None):
+        trace = self._generate_trace(pointcloud, color=color, size=6, opacity=1.0)
+        layout = go.Layout(margin=dict(l=0, r=0, b=0, t=0))
+        fig = go.Figure(data=[trace], layout=layout)
+        fig.update_layout(scene=dict(xaxis=dict(showbackground=False, showgrid=True, showline=True, linecolor='grey', zerolinecolor='grey', zeroline=False, gridcolor='grey'), yaxis=dict(showbackground=False, showgrid=True, showline=True, linecolor='grey', zerolinecolor='grey', zeroline=False, gridcolor='grey'), zaxis=dict(showbackground=False, showgrid=True, showline=True, linecolor='grey', zerolinecolor='grey', zeroline=False, gridcolor='grey'), bgcolor='white'))
+        div = pio.to_html(fig, full_html=False)
+
+        @self.app.route('/')
+        def index():
+            return render_template_string('<div>{{ div|safe }}</div>', div=div)
+        self.app.run(debug=True, use_reloader=False)
+
+    def visualize_pointcloud_and_save(self, pointcloud, color: tuple=None, save_path=None):
+        trace = self._generate_trace(pointcloud, color=color, size=6, opacity=1.0)
+        layout = go.Layout(margin=dict(l=0, r=0, b=0, t=0))
+        fig = go.Figure(data=[trace], layout=layout)
+        fig.update_layout(scene=dict(xaxis=dict(showbackground=False, showgrid=True, showline=True, linecolor='grey', zerolinecolor='grey', zeroline=False, gridcolor='grey'), yaxis=dict(showbackground=False, showgrid=True, showline=True, linecolor='grey', zerolinecolor='grey', zeroline=False, gridcolor='grey'), zaxis=dict(showbackground=False, showgrid=True, showline=True, linecolor='grey', zerolinecolor='grey', zeroline=False, gridcolor='grey'), bgcolor='white'))
+        fig.write_image(save_path, width=800, height=600)
+
+    def save_visualization_to_file(self, pointcloud, file_path, color: tuple=None):
+        trace = self._generate_trace(pointcloud, color=color)
+        layout = go.Layout(margin=dict(l=0, r=0, b=0, t=0))
+        fig_html = pio.to_html(go.Figure(data=[trace], layout=layout), full_html=True)
+        with open(file_path, 'w') as file:
+            file.write(fig_html)
+        print(f'Visualization saved to {file_path}')
