@@ -184,6 +184,15 @@ This repository does not include:
 
 Place local datasets and checkpoints outside the repository, then reference them through Hydra overrides or script arguments.
 
+## 🧰 Hardware
+
+| Device | Model |
+| --- | --- |
+| Robot | Franka Emika Panda (7-DoF) |
+| Camera | Intel RealSense L515 (RGB-D) |
+| End effector | Ultrasound probe |
+| Training GPU | NVIDIA GeForce RTX 5090 |
+
 ## 🙏 Acknowledgements
 
-This codebase builds on DP3 and related third-party robotics/vision components. See `LICENSE`, `INSTALL.md`, and the license files under `third_party/` for dependency-specific terms.
+This project builds on [3D Diffusion Policy (DP3)](https://github.com/YanjieZe/3D-Diffusion-Policy) and [Vision Mamba (Vim)](https://github.com/hustvl/Vim). See `LICENSE`, `INSTALL.md`, and the license files under `third_party/` for dependency-specific terms.
