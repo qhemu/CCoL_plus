@@ -13,8 +13,8 @@ def _load_module(name: str, path: Path):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
-ext = _load_module('eval_extended_metrics_23demo_20260520', SCRIPTS_DIR / 'eval_extended_metrics_23demo_20260520.py')
-ta = _load_module('eval_task_aligned_metrics_23demo_20260521', SCRIPTS_DIR / 'eval_task_aligned_metrics_23demo_20260521.py')
+ext = _load_module('eval_extended_metrics', SCRIPTS_DIR / 'eval_extended_metrics.py')
+ta = _load_module('eval_task_aligned_metrics', SCRIPTS_DIR / 'eval_task_aligned_metrics.py')
 
 def report(name: str, expected: str, value, pass_: bool):
     flag = 'OK   ' if pass_ else 'FAIL '

@@ -10,7 +10,7 @@ os.chdir(PROJ)
 sys.path.insert(0, PROJ)
 sys.path.insert(0, SCR)
 import importlib
-ev = importlib.import_module('eval_extended_metrics_23demo_20260520')
+ev = importlib.import_module('eval_extended_metrics')
 ev.VAL_ZARR = VAL
 from diffusion_policy_3d.common.pytorch_util import dict_apply
 out, gt_saved = ({}, None)

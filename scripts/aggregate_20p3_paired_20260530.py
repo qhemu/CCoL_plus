@@ -10,7 +10,7 @@ import hydra
 import numpy as np
 import torch
 import zarr
-import eval_task_aligned_metrics_23demo_20260521 as ev
+import eval_task_aligned_metrics as ev
 from diffusion_policy_3d.common.sampler import SequenceSampler
 OUT_DIR = Path('/path/to/CCoL_plus/scripts/viz/figs_20p3_data')
 METRIC_DIR = {'TSR': +1, 'TSR_aniso': +1, 'SD_CDR': +1, 'err_lat_mean_mm': -1, 'err_elev_mean_mm': -1, 'err_depth_mean_mm': -1, 'Jerk_mean_per_window': -1, 'vel_fluct_mean_mm': -1, 'acc_fluct_mean_mm': -1, 'SPARC_mean': +1, 'mean_speed_mm_per_s': 0, 'SPARC_speed_aware_mean': +1, 'mean_speed_gt_mm_per_s': 0, 'Jerk_gt_mean': 0, 'speed_ratio_vs_gt': 0, 'jerk_ratio_vs_gt': -1, 'rot_err_mean_deg': -1, 'theta_perp_mean_deg': -1}

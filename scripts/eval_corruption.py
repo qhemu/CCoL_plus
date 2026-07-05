@@ -22,7 +22,7 @@ RNG_SEED = 12345
 sys.path.insert(0, str(PROJECT_DIR))
 os.chdir(str(PROJECT_DIR))
 from diffusion_policy_3d.common.sampler import SequenceSampler
-from eval_task_aligned_metrics_23demo_20260521 import load_policy, quat_geodesic_deg, probe_axis_from_quat_wxyz, PROBE_LATERAL_AXIS, PROBE_ELEVATIONAL_AXIS, PROBE_DEPTH_AXIS, EPS_XYZ_M, EPS_ROT_DEG, EPS_LAT_M, EPS_ELEV_M, EPS_DEPTH_M, EPS_SKIN_M, DT_S
+from eval_task_aligned_metrics import load_policy, quat_geodesic_deg, probe_axis_from_quat_wxyz, PROBE_LATERAL_AXIS, PROBE_ELEVATIONAL_AXIS, PROBE_DEPTH_AXIS, EPS_XYZ_M, EPS_ROT_DEG, EPS_LAT_M, EPS_ELEV_M, EPS_DEPTH_M, EPS_SKIN_M, DT_S
 
 def apply_corruption(obs_dict, ctype, severity, gen):
     out = {k: v.clone() for k, v in obs_dict.items()}
@@ -166,7 +166,7 @@ def run_us_sweep(args):
         w.writeheader()
         w.writerows(rows)
     print(f'[wrote] {out}')
-import eval_task_aligned_metrics_23demo_20260521 as _eta
+import eval_task_aligned_metrics as _eta
 _eta.VAL_ZARR = VAL_ZARR
 
 def main():

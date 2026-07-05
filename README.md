@@ -19,10 +19,10 @@ This repository contains source code, configuration files, data-conversion utili
 <p align="center"><sub>Carotid phantom and ultrasound observation comparison.</sub></p>
 
 <p align="center">
-  <img src="fig/carotid_traj_perframe_20p3.png" alt="Per-frame trajectory quality curves" width="92%">
+  <img src="fig/carotid_traj_perframe.png" alt="Per-frame trajectory quality curves" width="92%">
 </p>
 
-<p align="center"><sub>Per-frame quality curves for the 20/3 held-out protocol.</sub></p>
+<p align="center"><sub>Per-frame trajectory quality curves.</sub></p>
 
 ## 🗂 Repository Layout
 
@@ -42,11 +42,11 @@ CCoL_plus/
 │       └── policy/dp3.py
 ├── scripts/
 │   ├── convert_carotid_data.py
-│   ├── eval_task_aligned_metrics_23demo_20260521.py
-│   ├── eval_extended_metrics_23demo_20260520.py
-│   ├── eval_per_phase_v1_20p3_20260531.py
-│   ├── eval_corruption_v1_20p3_20260531.py
-│   ├── eval_imagemetrics_20p3_20260618.py
+│   ├── eval_task_aligned_metrics.py
+│   ├── eval_extended_metrics.py
+│   ├── eval_per_phase.py
+│   ├── eval_corruption.py
+│   ├── eval_imagemetrics.py
 │   └── viz/
 ├── fig/
 ├── third_party/
@@ -163,11 +163,11 @@ Force-diagnostic variants can be launched by enabling wrench input and adjusting
 The main evaluation scripts expect a trained checkpoint, a validation zarr, and the same task configuration used during training. Update script-level paths or pass command-line arguments where supported.
 
 ```bash
-python scripts/eval_task_aligned_metrics_23demo_20260521.py
-python scripts/eval_extended_metrics_23demo_20260520.py
-python scripts/eval_per_phase_v1_20p3_20260531.py
-python scripts/eval_corruption_v1_20p3_20260531.py
-python scripts/eval_imagemetrics_20p3_20260618.py
+python scripts/eval_task_aligned_metrics.py
+python scripts/eval_extended_metrics.py
+python scripts/eval_per_phase.py
+python scripts/eval_corruption.py
+python scripts/eval_imagemetrics.py
 ```
 
 Common reported metrics include position error, PTFR, jerk, velocity fluctuation, speed ratio, per-phase performance, image-quality proxies, and corruption robustness.

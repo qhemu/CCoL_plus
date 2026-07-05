@@ -17,7 +17,7 @@ ARCHS = ['M3_23demo_dp3_baseline_20260521', 'M3_23demo_dp3_us_20260521', 'M3_23d
 PHASE_BUCKETS = [('locate', 0, 80), ('slide', 80, 170), ('rotate', 170, 250)]
 sys.path.insert(0, str(PROJECT_DIR))
 os.chdir(str(PROJECT_DIR))
-from eval_task_aligned_metrics_23demo_20260521 import load_policy, quat_geodesic_deg, probe_axis_from_quat_wxyz, PROBE_LATERAL_AXIS, PROBE_ELEVATIONAL_AXIS, PROBE_DEPTH_AXIS, EPS_XYZ_M, EPS_ROT_DEG, EPS_LAT_M, EPS_ELEV_M, EPS_DEPTH_M, EPS_SKIN_M
+from eval_task_aligned_metrics import load_policy, quat_geodesic_deg, probe_axis_from_quat_wxyz, PROBE_LATERAL_AXIS, PROBE_ELEVATIONAL_AXIS, PROBE_DEPTH_AXIS, EPS_XYZ_M, EPS_ROT_DEG, EPS_LAT_M, EPS_ELEV_M, EPS_DEPTH_M, EPS_SKIN_M
 
 def phase_of(w_idx):
     for name, lo, hi in PHASE_BUCKETS:
