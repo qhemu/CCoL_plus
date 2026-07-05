@@ -22,7 +22,6 @@ CCoL_plus/
 │       └── policy/dp3.py
 ├── scripts/
 │   ├── convert_carotid_data.py
-│   ├── make_split_20p3_20260530.py
 │   ├── eval_task_aligned_metrics_23demo_20260521.py
 │   ├── eval_extended_metrics_23demo_20260520.py
 │   ├── eval_per_phase_v1_20p3_20260531.py
@@ -59,14 +58,6 @@ python scripts/convert_carotid_data.py \
   --calib_yaml /path/to/calibration.yaml \
   --us_img_h 224 \
   --us_img_w 224
-```
-
-For a 20/3 train/validation split:
-
-```bash
-python scripts/make_split_20p3_20260530.py \
-  --input_zarr /path/to/all_demos.zarr \
-  --out_dir /path/to/split_20p3
 ```
 
 Expected zarr keys include:
