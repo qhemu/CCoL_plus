@@ -4,7 +4,27 @@ CCoL+ is a multimodal diffusion-policy codebase for autonomous carotid ultrasoun
 
 This repository contains source code, configuration files, data-conversion utilities, training launchers, and evaluation/visualization scripts. Datasets, checkpoints, experiment logs, generated figures, and local calibration outputs are intentionally not included.
 
-## Repository Layout
+## 🖼 Figures
+
+<p align="center">
+  <img src="fig/models3_compressed2.png" alt="CCoL+ model overview" width="92%">
+</p>
+
+<p align="center"><sub>CCoL+ multimodal policy overview.</sub></p>
+
+<p align="center">
+  <img src="fig/phantom_us_comparison_compressed.png" alt="Carotid phantom ultrasound comparison" width="92%">
+</p>
+
+<p align="center"><sub>Carotid phantom and ultrasound observation comparison.</sub></p>
+
+<p align="center">
+  <img src="fig/carotid_traj_perframe_20p3.png" alt="Per-frame trajectory quality curves" width="92%">
+</p>
+
+<p align="center"><sub>Per-frame quality curves for the 20/3 held-out protocol.</sub></p>
+
+## 🗂 Repository Layout
 
 ```text
 CCoL_plus/
@@ -28,6 +48,7 @@ CCoL_plus/
 │   ├── eval_corruption_v1_20p3_20260531.py
 │   ├── eval_imagemetrics_20p3_20260618.py
 │   └── viz/
+├── fig/
 ├── third_party/
 ├── visualizer/
 ├── INSTALL.md
@@ -35,7 +56,7 @@ CCoL_plus/
 └── README.md
 ```
 
-## Environment
+## ⚙️ Environment
 
 Create a Python environment following `INSTALL.md`, then install the local package:
 
@@ -47,7 +68,7 @@ cd ..
 
 The project was developed with PyTorch, Hydra/OmegaConf, zarr, Open3D, diffusers, transformers, and the DP3 third-party dependencies included under `third_party/`.
 
-## Data Preparation
+## 📦 Data Preparation
 
 Raw demonstrations are converted to zarr format before training:
 
@@ -71,7 +92,7 @@ data/us_img       (T, H, W, 3)
 meta/episode_ends (N,)
 ```
 
-## Training
+## 🚀 Training
 
 Run training from the package directory:
 
@@ -137,7 +158,7 @@ python train.py \
 
 Force-diagnostic variants can be launched by enabling wrench input and adjusting the force/ODE/CFG switches in `carotid_3da/diffusion_policy_3d/config/dp3.yaml`.
 
-## Evaluation
+## 📊 Evaluation
 
 The main evaluation scripts expect a trained checkpoint, a validation zarr, and the same task configuration used during training. Update script-level paths or pass command-line arguments where supported.
 
@@ -151,7 +172,7 @@ python scripts/eval_imagemetrics_20p3_20260618.py
 
 Common reported metrics include position error, PTFR, jerk, velocity fluctuation, speed ratio, per-phase performance, image-quality proxies, and corruption robustness.
 
-## Checkpoints and Data
+## 💾 Checkpoints and Data
 
 This repository does not include:
 
@@ -163,6 +184,6 @@ This repository does not include:
 
 Place local datasets and checkpoints outside the repository, then reference them through Hydra overrides or script arguments.
 
-## Acknowledgements
+## 🙏 Acknowledgements
 
 This codebase builds on DP3 and related third-party robotics/vision components. See `LICENSE`, `INSTALL.md`, and the license files under `third_party/` for dependency-specific terms.
