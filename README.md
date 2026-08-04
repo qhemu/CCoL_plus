@@ -1,8 +1,8 @@
 # CCoL+
 
-CCoL+ is a multimodal policy codebase for autonomous carotid ultrasound scanning. It combines language, ultrasound image, force/wrench, point-cloud, and robot-state inputs with cross-modal fusion, temporal smoothing, and a discontinuity penalty.
+This is the official code repository for **CCoL+**, a multimodal policy framework for autonomous carotid ultrasound scanning. CCoL+ integrates language instructions, ultrasound images, force/wrench measurements, point clouds, and robot states through cross-modal fusion, continuous temporal modeling, and discontinuity-aware regularization.
 
-This repository contains source code, configuration files, data-conversion utilities, training launchers, and evaluation/visualization scripts. Datasets, checkpoints, experiment logs, generated figures, and local calibration outputs are intentionally not included.
+
 
 ## 🖼 Figures
 
