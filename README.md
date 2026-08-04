@@ -151,17 +151,6 @@ python scripts/eval_imagemetrics.py
 
 Common reported metrics include position error, PTFR, jerk, velocity fluctuation, speed ratio, per-phase performance, image-quality proxies, and corruption robustness.
 
-## 💾 Checkpoints and Data
-
-This repository does not include:
-
-- raw robot/ultrasound demonstrations
-- zarr datasets
-- model checkpoints
-- pretrained backbone checkpoints
-- generated figures, logs, or wandb outputs
-
-Place local datasets and checkpoints outside the repository, then reference them through Hydra overrides or script arguments.
 
 ## 🧰 Hardware
 
@@ -174,3 +163,19 @@ Place local datasets and checkpoints outside the repository, then reference them
 ## 🙏 Acknowledgements
 
 This project builds on ideas and components from [3D Diffusion Policy](https://github.com/YanjieZe/3D-Diffusion-Policy) and [Vision Mamba (Vim)](https://github.com/hustvl/Vim). See `LICENSE` and `INSTALL.md` for dependency and usage notes.
+
+
+## 📝 Citation
+If you find our work useful, please consider citing:
+'''
+@inproceedings{qi2026continuous,
+  title={Continuous vision-language-action co-learning with semantic-physical alignment for behavioral cloning},
+  author={Qi, Xiuxiu and Yang, Yu and Cao, Jiannong and Bai, Luyao and Fan, Chongshan and Cao, Chengtai and Wang, Hongpeng},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume={40},
+  number={29},
+  pages={24900--24908},
+  year={2026}
+}
+'''
+📢 Note: The extended journal manuscript of this work, which introduces the complete multimodal framework for autonomous robotic ultrasound scanning (CCoL+), is currently under review. We will update this section with the new citation information once it is published!
