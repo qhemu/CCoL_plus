@@ -4,7 +4,7 @@ This is the official code repository for **CCoL+**, a multimodal policy framewor
 
 
 
-## 🖼 Figures
+## 🖼 Overview
 
 <p align="center">
   <img src="fig/models3_compressed2.png" alt="CCoL+ model overview" width="92%">
@@ -166,8 +166,10 @@ This project builds on ideas and components from [3D Diffusion Policy](https://g
 
 
 ## 📝 Citation
-If you find our work useful, please consider citing:
-'''
+
+If you find our work or code useful, please consider citing our conference paper:
+
+```bibtex
 @inproceedings{qi2026continuous,
   title={Continuous vision-language-action co-learning with semantic-physical alignment for behavioral cloning},
   author={Qi, Xiuxiu and Yang, Yu and Cao, Jiannong and Bai, Luyao and Fan, Chongshan and Cao, Chengtai and Wang, Hongpeng},
@@ -177,5 +179,5 @@ If you find our work useful, please consider citing:
   pages={24900--24908},
   year={2026}
 }
-'''
+
 📢 Note: The extended journal manuscript of this work, which introduces the complete multimodal framework for autonomous robotic ultrasound scanning (CCoL+), is currently under review. We will update this section with the new citation information once it is published!
