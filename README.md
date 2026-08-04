@@ -12,17 +12,6 @@ This repository contains source code, configuration files, data-conversion utili
 
 <p align="center"><sub>CCoL+ multimodal policy overview.</sub></p>
 
-<p align="center">
-  <img src="fig/phantom_us_comparison_compressed.png" alt="Carotid phantom ultrasound comparison" width="92%">
-</p>
-
-<p align="center"><sub>Carotid phantom and ultrasound observation comparison.</sub></p>
-
-<p align="center">
-  <img src="fig/carotid_traj_perframe.png" alt="Per-frame trajectory quality curves" width="92%">
-</p>
-
-<p align="center"><sub>Per-frame trajectory quality curves.</sub></p>
 
 ## 🗂 Repository Layout
 
